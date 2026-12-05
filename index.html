@@ -89,6 +89,47 @@
       to { opacity: 1; transform: translateX(0) scale(1); }
     }
     .bar-slide-in { animation: barSlideIn 0.2s ease-out both; }
+    /* ---------- 鸿蒙 UI 全局毛玻璃效果 ---------- */
+    body.harmony-ui {
+      background: radial-gradient(circle at 12% 18%, #dbeafe 0%, transparent 45%),
+                  radial-gradient(circle at 88% 22%, #fce7f3 0%, transparent 45%),
+                  radial-gradient(circle at 75% 85%, #e0e7ff 0%, transparent 50%),
+                  linear-gradient(135deg, #f1f5f9 0%, #eef2ff 50%, #fdf2f8 100%) !important;
+      background-attachment: fixed !important;
+      transition: background 0.4s ease;
+    }
+    body.harmony-ui #top-compact-group,
+    body.harmony-ui #nav-master-btn,
+    body.harmony-ui #app-launcher-menu,
+    body.harmony-ui #home-search-form > div,
+    body.harmony-ui #home-ac,
+    body.harmony-ui #serp-view > header,
+    body.harmony-ui #serp-view aside > div,
+    body.harmony-ui #serp-view .rounded-2xl,
+    body.harmony-ui #serp-view .rounded-xl,
+    body.harmony-ui #ad-modal > div,
+    body.harmony-ui #missing-m9-modal > div,
+    body.harmony-ui footer {
+      background: rgba(255, 255, 255, 0.56) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border-color: rgba(255, 255, 255, 0.72) !important;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.08) !important;
+    }
+    body.harmony-ui #reviews-page,
+    body.harmony-ui #specs-page {
+      background: rgba(18, 18, 22, 0.82) !important;
+      backdrop-filter: blur(26px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
+    }
+    body.harmony-ui #reviews-page article,
+    body.harmony-ui #specs-page article,
+    body.harmony-ui #sg-card {
+      background: rgba(34, 35, 40, 0.62) !important;
+      backdrop-filter: blur(20px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
+    }
   </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col">
@@ -167,6 +208,9 @@
       </button>
       <button id="top-reviews-btn" type="button" class="px-3.5 py-1 rounded-full bg-[#1a73e8] hover:bg-blue-700 active:scale-95 text-white font-semibold shadow-sm transition">
         用户评价
+      </button>
+      <button id="harmony-ui-btn" type="button" aria-pressed="false" class="px-3 py-1 rounded-full bg-gradient-to-r from-blue-500/15 to-pink-500/15 hover:from-blue-500/25 hover:to-pink-500/25 border border-blue-300/60 text-gray-800 font-semibold transition">
+        切换鸿蒙UI
       </button>
       <button id="app-launcher-btn" type="button" aria-expanded="false" aria-controls="app-launcher-menu" class="px-3 py-1 rounded-full bg-white hover:bg-gray-100 border border-gray-200 text-gray-800 font-semibold flex items-center gap-1 transition">
         <span>更多应用</span>
@@ -1666,6 +1710,17 @@
       if (expandedSpecIds.has(id)) expandedSpecIds.delete(id);
       else expandedSpecIds.add(id);
       renderSpecs();
+    });
+
+    document.getElementById('harmony-ui-btn').addEventListener('click', e => {
+      e.stopPropagation();
+      const on = document.body.classList.toggle('harmony-ui');
+      const btn = document.getElementById('harmony-ui-btn');
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? '✦ 鸿蒙UI: 开' : '切换鸿蒙UI';
+      btn.className = on
+        ? 'px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 to-pink-500 text-white font-bold shadow-sm transition'
+        : 'px-3 py-1 rounded-full bg-gradient-to-r from-blue-500/15 to-pink-500/15 hover:from-blue-500/25 hover:to-pink-500/25 border border-blue-300/60 text-gray-800 font-semibold transition';
     });
 
     window.addEventListener('DOMContentLoaded', () => {
