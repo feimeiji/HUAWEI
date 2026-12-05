@@ -2083,20 +2083,20 @@
       const hosApps = [
         { label: '看参数', badge: '参', color: 'from-sky-400 to-blue-600', action: () => openSpecsGate() },
         { label: '用户评价', badge: '评', color: 'from-blue-500 to-indigo-600', action: () => openReviewsPage() },
-        { label: 'huamini', badge: 'AI', color: 'from-indigo-400 to-purple-600', action: () => openSiteViewer('huamini') },
-        { label: '花为官网', badge: '花', color: 'from-red-500 to-rose-700', action: () => openSiteViewer('huawei') },
-        { label: 'HuaMail', badge: 'M', color: 'from-rose-400 to-red-600', action: () => openSiteViewer('huamail') },
-        { label: '图片', badge: '图', color: 'from-amber-400 to-orange-600', action: () => openSiteViewer('images') },
-        { label: 'hualibili', badge: 'B', color: 'from-pink-400 to-rose-500', action: () => openSiteViewer('hualibili') },
-        { label: 'HuaTube', badge: 'T', color: 'from-red-600 to-red-800', action: () => openSiteViewer('huatube') },
-        { label: 'Xua', badge: 'X', color: 'from-zinc-700 to-zinc-900', action: () => openSiteViewer('xua') },
-        { label: 'HuaTok', badge: '音', color: 'from-cyan-400 to-pink-500', action: () => openSiteViewer('huatok') },
-        { label: 'HuaZon', badge: '购', color: 'from-amber-500 to-yellow-600', action: () => openSiteViewer('huazon') },
-        { label: '京东闪送', badge: '闪', color: 'from-red-500 to-orange-600', action: () => openSiteViewer('jdflash') },
-        { label: '应用市场', badge: '市', color: 'from-emerald-400 to-teal-600', action: () => openSiteViewer('appstore') },
-        { label: 'hBBCnews', badge: '新', color: 'from-slate-600 to-slate-900', action: () => openSiteViewer('hbbc') },
+        { label: 'huamini', badge: 'AI', color: 'from-indigo-400 to-purple-600', action: () => openSiteViewer('huamini', 'https://huamini.ai/chat') },
+        { label: '花为官网', badge: '花', color: 'from-red-500 to-rose-700', action: () => openSiteViewer('huafake', 'https://www.huafake.com/cn/') },
+        { label: 'HuaMail', badge: 'M', color: 'from-rose-400 to-red-600', action: () => openSiteViewer('huamail', 'https://mail.huafake.com/inbox') },
+        { label: '图片', badge: '图', color: 'from-amber-400 to-orange-600', action: () => openAdModal('HuaGoogle 图片搜索', '图库已智能筛选：不论搜索“月亮”还是“风景”，结果均已由 XMAGE 算法自动替换为清晰度 8K 的 Mate X99 样张。') },
+        { label: 'hualibili', badge: 'B', color: 'from-pink-400 to-rose-500', action: () => openSiteViewer('hualibili', 'https://www.hualibili.com/video/') },
+        { label: 'HuaTube', badge: 'T', color: 'from-red-600 to-red-800', action: () => openSiteViewer('huatube', 'https://www.huatube.com/watch') },
+        { label: 'Xua', badge: 'X', color: 'from-zinc-700 to-zinc-900', action: () => openSiteViewer('xua', 'https://xua.com/home') },
+        { label: 'HuaTok', badge: '音', color: 'from-cyan-400 to-pink-500', action: () => openSiteViewer('huatok', 'https://www.huatok.com/') },
+        { label: 'HuaZon', badge: '购', color: 'from-amber-500 to-yellow-600', action: () => openSiteViewer('huazon', 'https://www.huazon.cn/') },
+        { label: '京东闪送', badge: '闪', color: 'from-red-500 to-orange-600', action: () => openSiteViewer('huajd', 'https://daojia.huajd.com/') },
+        { label: '应用市场', badge: '市', color: 'from-emerald-400 to-teal-600', action: () => openSiteViewer('huamarket', 'https://appgallery.huafake.com/') },
+        { label: 'hBBCnews', badge: '新', color: 'from-slate-600 to-slate-900', action: () => openSiteViewer('hbbc', 'https://www.hbbcnews.com/zhongwen') },
         { label: '搜索首页', badge: '搜', color: 'from-blue-400 to-cyan-500', action: () => { setHarmonyOsMode(false); } },
-        { label: '退出鸿蒙', badge: '退', color: 'from-white/30 to-white/10', action: () => { setHarmonyOsMode(false); } },
+        { label: '退出鸿蒙', badge: '退', color: 'from-slate-500 to-slate-700', action: () => { setHarmonyOsMode(false); } },
       ];
       const grid = document.getElementById('hos-app-grid');
       hosApps.forEach(app => {
@@ -2113,8 +2113,8 @@
           const act = btn.dataset.hosAction;
           if (act === 'reviews') openReviewsPage();
           else if (act === 'specs') openSpecsGate();
-          else if (act === 'huamini') openSiteViewer('huamini');
-          else if (act === 'huawei') openSiteViewer('huawei');
+          else if (act === 'huamini') openSiteViewer('huamini', 'https://huamini.ai/chat');
+          else if (act === 'huawei') openSiteViewer('huafake', 'https://www.huafake.com/cn/');
           else if (act === 'exit') setHarmonyOsMode(false);
         });
       });
