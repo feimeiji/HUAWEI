@@ -178,7 +178,7 @@
     </div>
 
     <!-- Primary Toggle Button (Always visible) -->
-    <button id="nav-master-btn" type="button" aria-expanded="false" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gray-50 border border-gray-200 text-gray-800 font-semibold flex items-center gap-1.5 shadow-sm hover:shadow transition">
+<button id="nav-master-btn" type="button" aria-expanded="false" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-gray-50 border border-gray-200 text-gray-800 font-semibold flex items-center gap-1.5 shadow-sm hover:shadow transition">
       <i id="nav-master-icon" data-lucide="menu" class="w-4 h-4 text-[#1a73e8]"></i>
       <span id="nav-toggle-label">导航</span>
     </button>
@@ -234,7 +234,11 @@
           <div class="w-9 h-9 mx-auto rounded-xl bg-[#BB1919] text-white font-black flex items-center justify-center text-[10px]">hBBC</div>
           <div class="font-medium text-gray-800">hBBCnews</div>
         </button>
-        <a href="https://www.huawei.com/" target="_blank" rel="noopener noreferrer" class="col-span-3 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#CF0A2C] font-bold flex items-center justify-center gap-1.5 transition">
+        <button type="button" id="top-specs-btn" class="p-2.5 rounded-xl hover:bg-blue-50 space-y-1 transition">
+          <div class="w-9 h-9 mx-auto rounded-xl bg-[#1a73e8] text-white font-black flex items-center justify-center text-xs shadow-sm">参</div>
+          <div class="font-bold text-[#1a73e8]">看参数</div>
+        </button>
+                <a href="https://www.huawei.com/" target="_blank" rel="noopener noreferrer" class="col-span-3 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-[#CF0A2C] font-bold flex items-center justify-center gap-1.5 transition">
           <span>华为爸爸（真实官网 huawei.com）</span>
           <span>↗</span>
         </a>
@@ -523,6 +527,88 @@
     </main>
   </div>
 
+  <!-- 防止被友商抓取：三道变态人机验证 -->
+  <div id="specs-gate" class="fixed inset-0 z-[85] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto">
+    <div id="sg-card" class="w-full max-w-md bg-[#18181b] border border-zinc-700 rounded-2xl overflow-hidden shadow-2xl text-zinc-100">
+      <div class="bg-gradient-to-r from-[#1a73e8] to-indigo-900 px-5 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-blue-200 font-bold">🛡️ 防止被友商抓取 · 核心参数加密库</div>
+          <h3 class="text-base font-extrabold text-white mt-0.5">三道高难度防爬虫验证</h3>
+        </div>
+        <button id="sg-close-btn" type="button" class="text-white/80 hover:text-white text-lg leading-none px-1">×</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span id="sg-stage-badge" class="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-bold">第 1 / 3 关</span>
+          <span id="sg-timer" class="font-mono text-amber-400 font-bold">剩余 15s</span>
+        </div>
+
+        <!-- Stage 1: Insane Math -->
+        <div id="sg-stage-1" class="space-y-3">
+          <p class="text-xs text-zinc-400">第一关（防友商脚本算力校验）：请在 15 秒内准确心算以下结果：</p>
+          <div id="sg-math-q" class="p-3.5 rounded-xl bg-zinc-900 border border-zinc-800 font-mono text-sm text-amber-300 font-bold text-center"></div>
+          <div class="flex gap-2">
+            <input id="sg-math-in" type="text" inputmode="numeric" placeholder="输入精确整数答案..." class="flex-1 px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+            <button id="sg-math-submit" type="button" class="px-4 py-2 rounded-lg bg-[#1a73e8] hover:bg-blue-700 text-white text-xs font-bold">提交</button>
+          </div>
+        </div>
+
+        <!-- Stage 2: 4x4 Typo Matrix -->
+        <div id="sg-stage-2" class="hidden space-y-3">
+          <p class="text-xs text-zinc-400">第二关（火眼金睛防抓取）：请从 16 个词中找出全部 <strong class="text-white">3 个真正的「遥遥领先」</strong>（错字别点！）：</p>
+          <div id="sg-typo-grid" class="grid grid-cols-4 gap-1.5"></div>
+          <button id="sg-typo-submit" type="button" class="w-full py-2.5 rounded-lg bg-[#1a73e8] hover:bg-blue-700 text-white text-xs font-bold">确认选中这 3 个</button>
+        </div>
+
+        <!-- Stage 3: Strict Sequence Click -->
+        <div id="sg-stage-3" class="hidden space-y-3">
+          <p class="text-xs text-zinc-400">第三关（参数顺序灵魂认证）：请在倒计时内按顺序依次点击：<br><strong class="text-amber-300">① 4109倍变焦 → ② 5000亿像素 → ③ 10TB存储 → ④ 0.00001nm</strong></p>
+          <div id="sg-seq-grid" class="grid grid-cols-2 gap-2"></div>
+          <div id="sg-seq-progress" class="text-xs text-center text-zinc-400">当前进度：0 / 4</div>
+        </div>
+
+        <p id="sg-msg" class="text-xs text-center text-red-400 min-h-4 font-medium"></p>
+
+        <!-- 内部人员入口 -->
+        <div class="pt-3 border-t border-zinc-800 space-y-2.5">
+          <div class="text-center">
+            <button id="sg-staff-toggle" type="button" class="text-xs text-zinc-400 hover:text-blue-400 underline underline-offset-2 transition">
+              🔑 内部人员入口
+            </button>
+          </div>
+          <div id="sg-staff-box" class="hidden bg-zinc-900/90 border border-zinc-800 rounded-xl p-3 space-y-2">
+            <div class="text-[11px] text-zinc-400">内部人员免验证通道（请输入固定口令）：</div>
+            <div class="flex gap-2">
+              <input id="sg-staff-pwd" type="password" inputmode="numeric" placeholder="输入内部密码..." class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+              <button id="sg-staff-submit" type="button" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">进入</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HuaGoogle 手机参数中心 -->
+  <div id="specs-page" class="fixed inset-0 z-[80] hidden bg-[#121214] text-zinc-100 overflow-y-auto">
+    <header class="sticky top-0 z-10 bg-[#18181b]/95 backdrop-blur border-b border-zinc-800">
+      <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <button id="specs-back-btn" type="button" class="px-3.5 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-100 text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0 transition">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            返回
+          </button>
+          <h2 class="text-base sm:text-lg font-extrabold text-white truncate">HuaGoogle 手机参数中心</h2>
+        </div>
+        <span class="text-xs text-blue-400 font-semibold shrink-0 hidden sm:inline">官方参数数据库</span>
+      </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-6 sm:py-8">
+      <div id="specs-list" class="space-y-4"></div>
+    </main>
+  </div>
+
   <script>
     const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
     const esc = s => String(s).replace(/[&<>"']/g, c => ESC_MAP[c]);
@@ -678,7 +764,7 @@
         {
           target: 'huahub',
           url: 'https://www.huahub.com/ads/',
-          site: 'HuaHub 广告大片中心 · 赞助商广告',
+          site: 'HuaHub 成人广告大片中心 · 赞助商广告',
           title: `【18+ 广告纯享】关于“${q}”的 8 部花为震撼宣传大片合集`,
           desc: `点击进入 HuaHub 黑橙广告影视站！含成人及钱包承受力提示，点击即可播放广告大片。`
         },
@@ -1103,6 +1189,10 @@
       document.addEventListener('keydown', e => {
         if (e.key !== 'Escape') return;
         if (document.getElementById('fan-gate')) return;
+        const sg = document.getElementById('specs-gate');
+        if (sg && !sg.classList.contains('hidden')) { clearInterval(sgTimer); sg.classList.add('hidden'); sg.classList.remove('flex'); return; }
+        const sp = document.getElementById('specs-page');
+        if (sp && !sp.classList.contains('hidden')) { sp.classList.add('hidden'); return; }
         const rp = document.getElementById('reviews-page');
         if (rp && !rp.classList.contains('hidden')) { rp.classList.add('hidden'); return; }
         const m9 = document.getElementById('missing-m9-modal');
@@ -1326,6 +1416,259 @@
           : 'rev-tab px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 shrink-0 transition';
       });
       renderReviews();
+    });
+
+
+    // ---------- HuaGoogle 手机参数中心 ----------
+    const SPECS_DATA = [
+      {
+        id: 'mate-x999',
+        name: 'Huawei MateX999',
+        release: '6767年14月32日',
+        accent: 'from-red-600 to-amber-500',
+        specs: [
+          { k: '处理器', v: '14nm麒麟芯片，等效0.00001nm。' },
+          { k: '屏幕', v: '4K显示屏，240Hz（*其中的150Hz是靠算法的）。' },
+          { k: '摄像头', v: '1/1.55〞Coms，4109倍光学变焦，从地球拍，能拍到仙女系星系上的一个行星的小石子（*我们是靠算法的）。' },
+          { k: '系统', v: '适配良好，公摊面积很大。' },
+          { k: '存储', v: '最高可达10TB！！！' },
+          { k: '电池', v: '2A（一半都是虚标）。' }
+        ]
+      },
+      {
+        id: 'changxiang-777',
+        name: '华为畅享777',
+        release: '7813年99月66日',
+        accent: 'from-emerald-600 to-teal-500',
+        specs: [
+          { k: '处理器', v: '65nm芯片，跟俄联邦坦克同款。' },
+          { k: '屏幕', v: '480P显示屏，很护眼。' },
+          { k: '摄像头', v: '1//999Coms。' },
+          { k: '电池', v: '5.525A（依旧）。' }
+        ]
+      },
+      {
+        id: 'nova-99',
+        name: '华为nova99',
+        release: '9191年1月1日',
+        accent: 'from-blue-600 to-purple-500',
+        specs: [
+          { k: '处理器', v: '20nm芯片。' },
+          { k: '屏幕', v: '1080P显示屏。' },
+          { k: '摄像头', v: '1/26Coms，5000亿像素，小有底气。' },
+          { k: '电池', v: '6000mAh。' },
+          { k: '前置摄像头', v: '50亿像素，运用Coms浓缩技术，浓缩到了一个洋葱细胞的大小。' },
+          { k: '存储', v: '128+8GB，够用。' }
+        ]
+      }
+    ];
+    const expandedSpecIds = new Set();
+
+    function formatSpecValue(raw) {
+      let safe = esc(raw);
+      safe = safe.replace(/(（[^）]+）)/g, '<span class="text-zinc-400 text-xs sm:text-sm font-normal">$1</span>');
+      safe = safe.replace(/(4109倍光学变焦|5000亿像素|50亿像素|10TB！！！|0\.00001nm)/g, '<span class="text-blue-400 font-bold">$1</span>');
+      return safe;
+    }
+
+    function renderSpecs() {
+      const box = document.getElementById('specs-list');
+      box.innerHTML = SPECS_DATA.map(phone => {
+        const isOpen = expandedSpecIds.has(phone.id);
+        return `
+          <article class="bg-[#1e1f22] border border-zinc-800 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight break-words">${esc(phone.name)}</h3>
+                <div class="text-xs sm:text-sm text-zinc-400">发布时间：${esc(phone.release)}</div>
+              </div>
+              <div class="w-10 h-16 rounded-lg bg-gradient-to-br ${phone.accent} p-[2px] shrink-0 shadow">
+                <div class="w-full h-full rounded-[6px] bg-zinc-950 flex flex-col items-center justify-between py-1.5">
+                  <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                  <span class="w-4 h-0.5 rounded bg-zinc-700"></span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button type="button" data-spec-id="${phone.id}" class="spec-toggle-btn px-5 py-2 rounded-full ${isOpen ? 'bg-zinc-700 hover:bg-zinc-600' : 'bg-[#1a73e8] hover:bg-blue-700'} text-white text-xs sm:text-sm font-semibold transition">
+                ${isOpen ? '收起参数 ▲' : '查看参数'}
+              </button>
+            </div>
+            ${isOpen ? `
+              <div class="rev-fade pt-4 border-t border-zinc-800 space-y-2.5 text-sm">
+                ${phone.specs.map(row => `
+                  <div class="flex flex-col sm:flex-row sm:gap-3 bg-zinc-900/70 rounded-xl px-4 py-2.5 border border-zinc-800/80">
+                    <span class="text-zinc-400 font-semibold shrink-0 sm:w-24">${esc(row.k)}：</span>
+                    <span class="text-zinc-100 leading-relaxed break-words">${formatSpecValue(row.v)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    let sgStage = 1, sgSec = 15, sgTimer = null, sgMathAns = 0, sgSeqStep = 0;
+
+    function openSpecsCenterDirect() {
+      clearInterval(sgTimer);
+      const gate = document.getElementById('specs-gate');
+      gate.classList.add('hidden');
+      gate.classList.remove('flex');
+      renderSpecs();
+      document.getElementById('specs-page').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function failSpecsGate(reason) {
+      document.getElementById('sg-msg').textContent = reason + ' 已重置回第 1 关！';
+      const card = document.getElementById('sg-card');
+      card.classList.remove('gate-shake'); void card.offsetWidth; card.classList.add('gate-shake');
+      initSpecsStage(1);
+    }
+
+    function startSpecsTimer(seconds) {
+      clearInterval(sgTimer);
+      sgSec = seconds;
+      document.getElementById('sg-timer').textContent = `剩余 ${sgSec}s`;
+      sgTimer = setInterval(() => {
+        sgSec--;
+        document.getElementById('sg-timer').textContent = `剩余 ${sgSec}s`;
+        if (sgSec <= 0) {
+          failSpecsGate('超时！友商爬虫算力太慢，');
+        }
+      }, 1000);
+    }
+
+    function initSpecsStage(stage) {
+      sgStage = stage;
+      document.getElementById('sg-stage-badge').textContent = `第 ${stage} / 3 关`;
+      ['sg-stage-1', 'sg-stage-2', 'sg-stage-3'].forEach((id, i) => {
+        document.getElementById(id).classList.toggle('hidden', i + 1 !== stage);
+      });
+
+      if (stage === 1) {
+        const a = 140 + Math.floor(Math.random() * 60);
+        const b = 37 + Math.floor(Math.random() * 25);
+        const c = 676 + Math.floor(Math.random() * 120);
+        sgMathAns = a * b - c;
+        document.getElementById('sg-math-q').textContent = `${a} × ${b} - ${c} + (14nm - 14nm) = ?`;
+        document.getElementById('sg-math-in').value = '';
+        startSpecsTimer(15);
+      } else if (stage === 2) {
+        const fakes = ['遥遥领宪', '遥遥令先', '遥遥领筅', '遥遥邻先', '遥摇领先', '遥遥领冼', '遥遥颌先', '摇遥领先', '遥遥领仙', '遥遥领显', '遥遥领险', '遥遥零先', '遥遥凌先'];
+        const items = ['遥遥领先', '遥遥领先', '遥遥领先', ...fakes].sort(() => Math.random() - 0.5);
+        const grid = document.getElementById('sg-typo-grid');
+        grid.innerHTML = items.map(txt => `<button type="button" data-ok="${txt === '遥遥领先'}" aria-pressed="false" class="sg-typo-btn py-2 px-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] font-semibold text-zinc-200 hover:border-blue-400">${txt}</button>`).join('');
+        startSpecsTimer(14);
+      } else if (stage === 3) {
+        sgSeqStep = 0;
+        document.getElementById('sg-seq-progress').textContent = '当前进度：0 / 4';
+        const seqItems = [
+          { step: 0, label: '4109倍变焦' },
+          { step: 1, label: '5000亿像素' },
+          { step: 2, label: '10TB存储' },
+          { step: 3, label: '0.00001nm' }
+        ].sort(() => Math.random() - 0.5);
+        document.getElementById('sg-seq-grid').innerHTML = seqItems.map(x => `<button type="button" data-step="${x.step}" class="sg-seq-btn py-3 px-2 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-blue-400 text-xs font-bold text-white">${x.label}</button>`).join('');
+        startSpecsTimer(10);
+      }
+    }
+
+    document.getElementById('top-specs-btn').addEventListener('click', () => {
+      barOpen = false; gridOpen = false; syncTopNav();
+      document.getElementById('sg-msg').textContent = '';
+      document.getElementById('sg-staff-box').classList.add('hidden');
+      document.getElementById('sg-staff-pwd').value = '';
+      const gate = document.getElementById('specs-gate');
+      gate.classList.remove('hidden');
+      gate.classList.add('flex');
+      initSpecsStage(1);
+    });
+
+    document.getElementById('sg-close-btn').addEventListener('click', () => {
+      clearInterval(sgTimer);
+      const gate = document.getElementById('specs-gate');
+      gate.classList.add('hidden');
+      gate.classList.remove('flex');
+    });
+
+    document.getElementById('sg-math-submit').addEventListener('click', () => {
+      const val = document.getElementById('sg-math-in').value.trim();
+      if (val === String(sgMathAns)) {
+        document.getElementById('sg-msg').textContent = '';
+        initSpecsStage(2);
+      } else {
+        failSpecsGate('第一关算错了！');
+      }
+    });
+
+    document.getElementById('sg-typo-grid').addEventListener('click', e => {
+      const b = e.target.closest('.sg-typo-btn');
+      if (!b) return;
+      const pressed = b.getAttribute('aria-pressed') === 'true';
+      b.setAttribute('aria-pressed', String(!pressed));
+      b.className = !pressed
+        ? 'sg-typo-btn py-2 px-1 rounded-lg bg-blue-600 border border-blue-400 text-[11px] font-bold text-white'
+        : 'sg-typo-btn py-2 px-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] font-semibold text-zinc-200 hover:border-blue-400';
+    });
+
+    document.getElementById('sg-typo-submit').addEventListener('click', () => {
+      const picked = [...document.querySelectorAll('.sg-typo-btn[aria-pressed="true"]')];
+      const allOk = picked.length === 3 && picked.every(b => b.dataset.ok === 'true');
+      if (allOk) {
+        document.getElementById('sg-msg').textContent = '';
+        initSpecsStage(3);
+      } else {
+        failSpecsGate('第二关找错了！混入了假字或漏选，');
+      }
+    });
+
+    document.getElementById('sg-seq-grid').addEventListener('click', e => {
+      const b = e.target.closest('.sg-seq-btn');
+      if (!b) return;
+      const step = Number(b.dataset.step);
+      if (step === sgSeqStep) {
+        b.disabled = true;
+        b.className = 'sg-seq-btn py-3 px-2 rounded-xl bg-emerald-700 border border-emerald-500 text-xs font-bold text-white opacity-75';
+        sgSeqStep++;
+        document.getElementById('sg-seq-progress').textContent = `当前进度：${sgSeqStep} / 4`;
+        if (sgSeqStep === 4) {
+          openSpecsCenterDirect();
+        }
+      } else {
+        failSpecsGate('第三关顺序点错了！');
+      }
+    });
+
+    document.getElementById('sg-staff-toggle').addEventListener('click', () => {
+      document.getElementById('sg-staff-box').classList.toggle('hidden');
+      document.getElementById('sg-staff-pwd').focus();
+    });
+
+    document.getElementById('sg-staff-submit').addEventListener('click', () => {
+      const pwd = document.getElementById('sg-staff-pwd').value.trim();
+      if (pwd === '114514') {
+        openSpecsCenterDirect();
+      } else {
+        document.getElementById('sg-msg').textContent = '内部口令错误！请继续老实做题。';
+        const card = document.getElementById('sg-card');
+        card.classList.remove('gate-shake'); void card.offsetWidth; card.classList.add('gate-shake');
+      }
+    });
+
+    document.getElementById('specs-back-btn').addEventListener('click', () => {
+      document.getElementById('specs-page').classList.add('hidden');
+    });
+
+    document.getElementById('specs-list').addEventListener('click', e => {
+      const btn = e.target.closest('.spec-toggle-btn');
+      if (!btn) return;
+      const id = btn.dataset.specId;
+      if (expandedSpecIds.has(id)) expandedSpecIds.delete(id);
+      else expandedSpecIds.add(id);
+      renderSpecs();
     });
 
     window.addEventListener('DOMContentLoaded', () => {
